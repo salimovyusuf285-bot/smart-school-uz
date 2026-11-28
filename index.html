@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART SCHOOL UZ — 34-maktab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fb;color:#172033}
+header{background:#155eef;color:white;padding:22px 15px}
+nav{display:flex;gap:7px;overflow-x:auto;background:white;padding:10px;position:sticky;top:0}
+nav button{border:0;background:#edf2fa;padding:12px;border-radius:9px;font-weight:bold;white-space:nowrap}
+nav button.active{background:#155eef;color:white}
+main{max-width:900px;margin:15px auto;padding:0 12px}
+.panel{display:none;background:white;border-radius:14px;padding:18px;min-height:250px}
+.panel.active{display:block}
+h2{color:#153a78}
+.card{padding:14px;border:1px solid #ddd;border-radius:12px;margin:12px 0}
+.muted{color:#667085;line-height:1.6}
+.action{background:#155eef;color:white;border:0;padding:12px 18px;border-radius:9px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#edf2ff}
+</style>
+</head>
+<body>
+<header>
+<h1>🏫 SMART SCHOOL UZ</h1>
+<p>34-maktab · Samarqand viloyati, Narpay tumani</p>
+</header>
+<nav>
+<button class="active" onclick="showPage('home',this)">Bosh sahifa</button>
+<button onclick="showPage('about',this)">Maktab haqida</button>
+<button onclick="showPage('teachers',this)">O‘qituvchilar</button>
+<button onclick="showPage('schedule',this)">Dars jadvali</button>
+<button onclick="showPage('news',this)">Yangiliklar</button>
+<button onclick="showPage('test',this)">Online test</button>
+</nav>
+<main>
+<section class="panel active" id="home">
+<h2>Bilim sari birgalikda!</h2>
+<p>34-maktab elektron sahifasiga xush kelibsiz!</p>
+<div class="card">📚 Ta'lim va bilim</div>
+<div class="card">👩‍🏫 O‘qituvchilar</div>
+<div class="card">📝 Online test</div>
+</section>
+<section class="panel" id="about">
+<h2>Maktab haqida</h2>
+<p>34-maktab. Samarqand viloyati, Narpay tumani.</p>
+<button class="action" onclick="showPage('home')">Orqaga</button>
+</section>
+<section class="panel" id="teachers">
+<h2>O‘qituvchilar</h2>
+<div class="card">O‘qituvchi 1 — Fan kiritiladi</div>
+<div class="card">O‘qituvchi 2 — Fan kiritiladi</div>
+<button class="action" onclick="showPage('home')">Orqaga</button>
+</section>
+<section class="panel" id="schedule">
+<h2>Dars jadvali</h2>
+<table>
+<tr><th>Kun</th><th>1-dars</th><th>2-dars</th></tr>
+<tr><td>Dushanba</td><td>Matematika</td><td>Informatika</td></tr>
+<tr><td>Seshanba</td><td>Ona tili</td><td>Tarix</td></tr>
+<tr><td>Chorshanba</td><td>Biologiya</td><td>Matematika</td></tr>
+<tr><td>Payshanba</td><td>Ingliz tili</td><td>Kimyo</td></tr>
+<tr><td>Juma</td><td>Informatika</td><td>Adabiyot</td></tr>
+</table>
+<button class="action" onclick="showPage('home')">Orqaga</button>
+</section>
+<section class="panel" id="news">
+<h2>Yangiliklar</h2>
+<div class="card">📢 SMART SCHOOL UZ ishga tushmoqda!</div>
+<button class="action" onclick="showPage('home')">Orqaga</button>
+</section>
+<section class="panel" id="test">
+<h2>Informatika mini-testi</h2>
+<form id="quiz">
+<p>1. HTML nima?</p>
+<label><input type="radio" name="q1" value="1"> Veb-sahifa tili</label><br>
+<label><input type="radio" name="q1" value="0"> O‘yin</label>
+<p>2. Brauzer nima?</p>
+<label><input type="radio" name="q2" value="1"> Internet sahifalarini ochadi</label><br>
+<label><input type="radio" name="q2" value="0"> Musiqa tinglaydi</label><br><br>
+<button class="action" type="button" onclick="checkTest()">Natijani ko‘rish</button>
+</form>
+<h3 id="result"></h3>
+<button class="action" onclick="showPage('home')">Orqaga</button>
+</section>
+</main>
+<footer>SMART SCHOOL UZ · 34-maktab</footer>
+<script>
+function showPage(page,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button').forEach(b=>{
+if(b.getAttribute('onclick').includes("'"+page+"'"))b.classList.add('active');
+});
+window.scrollTo(0,0);
+}
+function checkTest(){
+let score=0;
+for(let i=1;i<=2;i++){
+let a=document.querySelector('input[name="q'+i+'"]:checked');
+if(a)score+=Number(a.value);
+}
+document.getElementById('result').textContent='Natija: '+score+'/2 ball';
+}
+</script>
+</body>
+</html>
